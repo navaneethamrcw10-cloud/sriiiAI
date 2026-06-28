@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <!-- Google Fonts: Inter for body, JetBrains Mono for code feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- ── App Shell ─────────────────────────────── -->
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">✦</div>
+        <span class="logo-text">AI Chat</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="clearChat()">
+          <span class="nav-icon">＋</span>
+          New Chat
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Mode badge injected by Flask template -->
+        <div class="mode-badge">
+          <span class="mode-dot {% if mode == 'OpenAI' %}dot-live{% else %}dot-demo{% endif %}"></span>
+          <span>{{ mode }} Mode</span>
+        </div>
+        <p class="sidebar-hint">
+          {% if mode == 'Demo' %}
+            Add <code>OPENAI_API_KEY</code> in <code>.env</code> for live AI.
+          {% else %}
+            Powered by GPT-3.5 Turbo
+          {% endif %}
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+        <div class="header-center">
+          <span class="header-title">AI Chatbot Assistant</span>
+          <span class="header-subtitle">Powered by Flask &amp; Python</span>
+        </div>
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span>Online</span>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <section class="messages-area" id="messagesArea" role="log" aria-live="polite">
+
+        <!-- Welcome message (initial bot message) -->
+        <div class="message bot-message" id="welcomeMsg">
+          <div class="avatar bot-avatar">✦</div>
+          <div class="bubble bot-bubble">
+            <p>Hey there! 👋 I'm your <strong>AI Chatbot Assistant</strong>.</p>
+            <p>I can answer questions, explain concepts, and hold a conversation. Try saying <em>hello</em>, asking about <em>AI</em>, or requesting a <em>joke</em>!</p>
+            <span class="timestamp" id="welcomeTime"></span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Input Bar -->
+      <footer class="input-bar">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Message AI Chatbot…"
+            rows="1"
+            aria-label="Type your message"
+            maxlength="1000"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
